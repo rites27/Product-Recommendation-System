@@ -31,9 +31,9 @@ function HowItWorks() {
   return (
     <div className="space-y-8">
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs">
-        <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+        <h2 className="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
           How SmartReco Works
-        </h1>
+        </h2>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
           SmartReco is an end-to-end e-commerce product recommendation platform powered by React,
           Tailwind CSS, Python FastAPI, Pandas, NumPy, and Scikit-learn. Every interaction you make
@@ -51,7 +51,7 @@ function HowItWorks() {
                 <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
                   <Icon className="h-4.5 w-4.5" />
                 </div>
-                <h2 className="text-sm font-semibold text-slate-900">{item.title}</h2>
+                <h3 className="text-sm font-semibold text-slate-900">{item.title}</h3>
                 <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
                   {item.description}
                 </p>

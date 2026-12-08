@@ -4,12 +4,15 @@ import { useState } from 'react'
 const NAV_ITEMS = [
   { id: 'shop', label: 'Shop' },
   { id: 'insights', label: 'Insights' },
-  { id: 'about', label: 'About' },
 ]
 
 function Header({
   activeView,
   onChangeView,
+  onResetHome,
+  categories,
+  selectedCategory,
+  onSelectCategory,
   searchQuery,
   onSearchChange,
   users,
@@ -26,24 +29,23 @@ function Header({
 
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-xs">
+      {/* Row 1: Brand, Nav, Category+Search, Demo User */}
       <div className="mx-auto flex h-16 w-full max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-10">
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-5">
           <button
             type="button"
-            onClick={() => handleNav('shop')}
+            onClick={() => {
+              onResetHome()
+              setMobileMenuOpen(false)
+            }}
             className="flex items-center gap-2.5 text-left"
           >
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-xs">
               <ShoppingBag className="h-4.5 w-4.5" />
             </div>
-            <div>
-              <span className="block text-base font-bold tracking-tight text-slate-900">
-                SmartReco
-              </span>
-              <span className="hidden text-[11px] text-slate-500 sm:block">
-                Smart Product Discovery
-              </span>
-            </div>
+            <span className="text-base font-bold tracking-tight text-slate-900">
+              SmartReco
+            </span>
           </button>
 
           <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
@@ -67,21 +69,43 @@ function Header({
           </nav>
         </div>
 
-        <div className="hidden max-w-md flex-1 md:block">
-          <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <input
-              id="header-search"
-              name="header_search"
-              type="search"
-              value={searchQuery}
+        {/* Combined Category Dropdown + Search Bar */}
+        <div className="hidden max-w-xl flex-1 md:flex">
+          <div className="flex w-full items-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50 focus-within:border-indigo-600 focus-within:bg-white">
+            <select
+              id="header-category-select"
+              name="header_category"
+              aria-label="Filter by category"
+              value={selectedCategory}
               onChange={(e) => {
-                onSearchChange(e.target.value)
+                onSelectCategory(e.target.value)
                 if (activeView !== 'shop') onChangeView('shop')
               }}
-              placeholder="Search products, brands, or tags..."
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm text-slate-900 placeholder-slate-400 transition focus:border-indigo-600 focus:bg-white focus:outline-none"
-            />
+              className="max-w-[160px] truncate border-r border-slate-200 bg-slate-100/80 px-3 py-2 text-xs font-medium text-slate-700 focus:outline-none"
+            >
+              <option value="All">All Categories</option>
+              {categories.map((cat) => (
+                <option key={cat} value={cat}>
+                  {cat}
+                </option>
+              ))}
+            </select>
+
+            <div className="relative flex-1">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <input
+                id="header-search"
+                name="header_search"
+                type="search"
+                value={searchQuery}
+                onChange={(e) => {
+                  onSearchChange(e.target.value)
+                  if (activeView !== 'shop') onChangeView('shop')
+                }}
+                placeholder="Search products, brands, or tags..."
+                className="w-full bg-transparent py-2 pl-9 pr-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none"
+              />
+            </div>
           </div>
         </div>
 
@@ -125,9 +149,30 @@ function Header({
         </div>
       </div>
 
+      {/* Mobile Dropdown Menu */}
       {mobileMenuOpen && (
         <div className="border-t border-slate-200 bg-white px-4 py-4 md:hidden">
           <div className="space-y-3">
+            <select
+              id="mobile-category-select"
+              name="mobile_category"
+              aria-label="Filter by category"
+              value={selectedCategory}
+              onChange={(e) => {
+                onSelectCategory(e.target.value)
+                if (activeView !== 'shop') onChangeView('shop')
+                setMobileMenuOpen(false)
+              }}
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-700"
+            >
+              <option value="All">All Categories</option>
+              {categories.map((cat) => (
+                <option key={cat} value={cat}>
+                  {cat}
+                </option>
+              ))}
+            </select>
+
             <div className="relative">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
               <input

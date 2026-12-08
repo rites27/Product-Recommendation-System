@@ -24,10 +24,10 @@ function ProductCard({
       <button
         type="button"
         onClick={() => onInspect(product.id)}
-        className={`relative flex h-28 w-full items-center justify-center ${bgClass} transition hover:opacity-95`}
+        className={`relative flex h-24 w-full items-center justify-center ${bgClass} transition hover:opacity-95`}
         aria-label={`View details for ${product.name}`}
       >
-        <ProductIcon className={`h-10 w-10 ${iconClass}`} />
+        <ProductIcon className={`h-9 w-9 ${iconClass}`} />
         <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-medium text-slate-700 shadow-2xs">
           {product.category}
         </span>
