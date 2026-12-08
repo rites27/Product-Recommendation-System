@@ -41,7 +41,7 @@ def read_root():
     return {"message": "Welcome to SmartReco API", "status": "ok"}
 
 
-@app.get("/api/health")
+@app.api_route("/api/health", methods=["GET", "HEAD"])
 def health_check():
     return {
         "status": "healthy",
@@ -49,7 +49,6 @@ def health_check():
         "database": get_db_backend(),
         "engine_ready": engine.is_loaded,
     }
-
 
 @app.get("/api/stats")
 def database_stats():
